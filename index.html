@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jack Visentin — Video Editor & Content Strategist</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean modern creator editorial typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Define renderIcons before Lucide script onload executes -->
+  <script>
+    function renderIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (err) {
+        // Fallback silently if icons script is unavailable
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer onload="renderIcons()"></script>
+
+  <style>
+    :root {
+      --bg-primary: #08090C;
+      --bg-card: #0F1117;
+      --accent-blue: #2563EB;
+      --accent-blue-bright: #3B82F6;
+      --accent-cyan: #38BDF8;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Dark moody water & reeds backdrop matching reference aesthetic */
+    .hero-backdrop {
+      background-image: 
+        linear-gradient(to bottom, #08090C 0%, rgba(8, 9, 12, 0.58) 28%, rgba(8, 9, 12, 0.72) 72%, #08090C 100%),
+        radial-gradient(circle at 65% 45%, rgba(37, 99, 235, 0.20) 0%, rgba(56, 189, 248, 0.06) 42%, rgba(8, 9, 12, 0.90) 75%, #08090C 100%),
+        url('https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Subtle film grain shimmer effect */
+    .hero-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Active nav underline in electric blue */
+    .nav-link {
+      position: relative;
+      letter-spacing: 0.14em;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, #2563EB, #38BDF8);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Ambient contrast mode toggle support */
+    body.ambient-glow {
+      background-color: #0B0E17;
+    }
+    body.ambient-glow .hero-backdrop {
+      background-image: 
+        linear-gradient(to bottom, #0B0E17 0%, rgba(37, 99, 235, 0.20) 45%, rgba(11, 14, 23, 0.76) 80%, #0B0E17 100%),
+        url('https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1920&q=80');
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2563EB] selection:text-white">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-[#08090C]/80 backdrop-blur-md border-b border-white/[0.05]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Clean Uppercase "VIDEO EDITOR" Top-Left Header -->
+      <a href="#" aria-label="Video Editor Home" class="group flex items-center gap-2.5 select-none">
+        <span class="w-2 h-2 rounded-full bg-[#3B82F6] group-hover:bg-[#38BDF8] shadow-[0_0_10px_#3B82F6] transition-colors"></span>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-[0.22em] uppercase text-white">
+          VIDEO <span class="text-[#3B82F6]">EDITOR</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold text-neutral-300">
+        <a href="#long-form" class="nav-link active text-white hover:text-white transition">LONG FORM</a>
+        <a href="#short-form" class="nav-link hover:text-white transition">SHORT FORM</a>
+        <a href="#strategy" class="nav-link hover:text-white transition">STRATEGY</a>
+        <a href="#about" class="nav-link hover:text-white transition">ABOUT</a>
+        <a href="#tools" class="nav-link hover:text-white transition">TOOLS</a>
+        <a href="#contact" class="nav-link hover:text-white transition">CONTACT</a>
+      </nav>
+
+      <!-- Right Actions: Ambient Toggle + Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <!-- Circular Moon/Ambient Toggle Button -->
+        <button id="ambient-toggle" aria-label="Toggle Ambient Lighting" title="Toggle Ambient Contrast" class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] flex items-center justify-center text-neutral-300 hover:text-white transition">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-neutral-300">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0D1017] border-b border-white/10 px-6 py-5 space-y-4">
+      <a href="#long-form" class="block text-xs font-semibold tracking-widest text-white">LONG FORM</a>
+      <a href="#short-form" class="block text-xs font-semibold tracking-widest text-neutral-300">SHORT FORM</a>
+      <a href="#strategy" class="block text-xs font-semibold tracking-widest text-neutral-300">STRATEGY</a>
+      <a href="#about" class="block text-xs font-semibold tracking-widest text-neutral-300">ABOUT</a>
+      <a href="#tools" class="block text-xs font-semibold tracking-widest text-neutral-300">TOOLS</a>
+      <a href="#contact" class="block text-xs font-semibold tracking-widest text-neutral-300">CONTACT</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative min-h-screen flex items-center justify-center pt-20 hero-backdrop">
+    <div class="absolute inset-0 hero-grain pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center py-20">
+      <!-- Tracked Sky-Blue Subtitle -->
+      <p id="hero-subtitle" class="text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#38BDF8] mb-5">
+        VIDEO EDITOR / YOUTUBE CREATOR / CONTENT STRATEGIST
+      </p>
+
+      <!-- Refined Stacked Hero Name -->
+      <h1 style="font-size: clamp(2.35rem, 6.2vw, 4.75rem);" class="font-display font-black uppercase tracking-tight leading-[0.96] mb-7 select-none">
+        <span id="hero-first-name" class="block text-white">JACK</span>
+        <span id="hero-last-name" class="block text-[#3B82F6] mt-1">VISENTIN</span>
+      </h1>
+
+      <!-- Centered Two-Line Bio / Tagline -->
+      <p id="hero-bio" class="max-w-xl mx-auto text-sm sm:text-base md:text-[17px] text-[#9CA3AF] font-normal leading-relaxed mb-10">
+        Crafting high-retention YouTube videos, scroll-stopping Shorts, and data-backed content strategy for creators and brands.
+      </p>
+
+      <!-- Single Primary Electric-Blue CTA Button -->
+      <div class="flex items-center justify-center mb-12">
+        <a href="#long-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold shadow-lg shadow-[#2563EB]/30 transition transform hover:-translate-y-0.5">
+          <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+          <span>View My Work</span>
+        </a>
+      </div>
+
+      <!-- Minimalist Social Icons Row -->
+      <div class="flex items-center justify-center gap-6 text-neutral-400">
+        <a href="#long-form" aria-label="YouTube Long Form" class="hover:text-[#38BDF8] transition p-1.5">
+          <i data-lucide="youtube" class="w-5 h-5"></i>
+        </a>
+        <a href="#short-form" aria-label="YouTube Shorts & Vertical" class="hover:text-[#38BDF8] transition p-1.5">
+          <i data-lucide="clapperboard" class="w-5 h-5"></i>
+        </a>
+        <a id="hero-mailto-link" href="mailto:jack.visentin@gmail.com" aria-label="Email Jack Visentin" class="hover:text-[#38BDF8] transition p-1.5">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3-COLUMN METRICS BANNER ==================== -->
+  <section class="border-y border-white/[0.07] bg-[#0B0D13]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-9 grid grid-cols-1 sm:grid-cols-3 gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-white/[0.07]">
+      <div class="pt-2 sm:pt-0">
+        <div id="stat-views-val" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">15M+</div>
+        <div class="text-xs font-semibold uppercase tracking-[0.2em] text-[#38BDF8] mt-1.5">Views</div>
+      </div>
+      <div class="pt-6 sm:pt-0">
+        <div id="stat-exp-val" class="font-display font-extrabold text-3xl sm:text-4xl text-[#3B82F6] tracking-tight">3</div>
+        <div class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mt-1.5">Years of Experience</div>
+      </div>
+      <div class="pt-6 sm:pt-0">
+        <div id="stat-videos-val" class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">250+</div>
+        <div class="text-xs font-semibold uppercase tracking-[0.2em] text-[#38BDF8] mt-1.5">Videos Shipped</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 1. LONG FORM YOUTUBE (3 VIDEOS) ==================== -->
+  <section id="long-form" class="py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="mb-12">
+      <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#38BDF8]">YOUTUBE 16:9</span>
+      <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white mt-2">
+        Long Form YouTube
+      </h2>
+    </div>
+
+    <!-- 3-Column Long-Form Grid (Populated from LONG_FORM_VIDEOS below) -->
+    <div id="long-form-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- ==================== 2. SHORT FORM YOUTUBE (3 VIDEOS) ==================== -->
+  <section id="short-form" class="py-24 bg-[#0B0D13] border-y border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#38BDF8]">SHORTS & VERTICAL 9:16</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white mt-2">
+          Short Form YouTube
+        </h2>
+      </div>
+
+      <!-- 3-Column 9:16 Grid (Populated from SHORT_FORM_VIDEOS below) -->
+      <div id="short-form-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-7 max-w-5xl mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENT STRATEGY & RETENTION BREAKDOWNS ==================== -->
+  <section id="strategy" class="py-24 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl mb-14">
+      <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#38BDF8]">CREATOR GROWTH</span>
+      <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white mt-2">
+        Content Strategy & Packaging
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-400 mt-3">
+        Great editing falls flat without clicks and retention. Here is how I structure hooks, titles, and pacing to turn impressions into loyal subscribers.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Case Study Card 1: Packaging & CTR -->
+      <div class="bg-[#0F1117] border border-white/[0.07] rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <span class="px-3 py-1 rounded-full bg-[#2563EB]/15 border border-[#3B82F6]/30 text-xs font-bold text-[#38BDF8]">
+            TITLE & HOOK RE-PACKAGING
+          </span>
+          <span class="text-xs font-semibold text-sky-400">CTR: 4.1% → 11.4%</span>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-black/50 border border-white/5">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-500 mb-1">Before (Low Curiosity)</div>
+            <div class="text-sm text-neutral-400 line-through">"My Full Camera & Editing Workflow Setup for 2025"</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gradient-to-r from-[#2563EB]/15 to-transparent border border-[#3B82F6]/35">
+            <div class="text-[10px] font-bold uppercase tracking-widest text-[#38BDF8] mb-1">After (High Stakes + Visual Proof)</div>
+            <div class="text-sm font-semibold text-white">"I Deleted 90% of My Editing Plugins (Here's What Happened)"</div>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-neutral-400 mt-5 leading-relaxed">
+          By shifting from a generic gear tour to an immediate transformation hook in the first 7 seconds, the video crossed 680K organic views in 14 days.
+        </p>
+      </div>
+
+      <!-- Case Study Card 2: Short-Form System -->
+      <div class="bg-[#0F1117] border border-white/[0.07] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-neutral-200">
+              OMNI-CHANNEL REPURPOSING ENGINE
+            </span>
+            <span class="text-xs font-semibold text-[#38BDF8]">1 Long → 12 Shorts</span>
+          </div>
+
+          <h3 class="font-display font-bold text-xl text-white mb-3">
+            The 3-Second Pattern Interrupt Framework
+          </h3>
+          <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+            Instead of lazy auto-cropped clips, I re-script and re-pace micro-stories from your long-form footage with bespoke B-roll, kinetic captions, and native platform hooks for Shorts, Reels, and TikTok.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/[0.07] text-center">
+          <div class="p-3 rounded-xl bg-black/40">
+            <div class="text-xs font-bold text-white">0:00–0:03</div>
+            <div class="text-[11px] text-neutral-400 mt-0.5">Visual Hook</div>
+          </div>
+          <div class="p-3 rounded-xl bg-black/40">
+            <div class="text-xs font-bold text-[#38BDF8]">Every 4s</div>
+            <div class="text-[11px] text-neutral-400 mt-0.5">Pace Reset</div>
+          </div>
+          <div class="p-3 rounded-xl bg-black/40">
+            <div class="text-xs font-bold text-white">Seamless</div>
+            <div class="text-[11px] text-neutral-400 mt-0.5">Loop Ending</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT & TOOLS SECTION ==================== -->
+  <section id="about" class="py-24 bg-[#0B0D13] border-y border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- About Copy -->
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#38BDF8]">ABOUT ME</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white mt-2 mb-6">
+            More Than Just Cutting Clips
+          </h2>
+          <p id="about-copy" class="text-sm sm:text-base text-neutral-300 leading-relaxed mb-5">
+            I'm <strong class="text-white">Jack Visentin</strong>, a YouTube-focused video editor and content strategist with 3 years of hands-on experience helping creators turn raw footage into high-retention stories.
+          </p>
+          <p class="text-sm sm:text-base text-neutral-400 leading-relaxed mb-8">
+            Whether you're scaling a flagship weekly YouTube show or building a daily vertical flywheel across Shorts, Reels, and TikTok, I handle pacing, sound design, motion graphics, and retention optimization so you can stay focused on filming.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-200">Retention Pacing</span>
+            <span class="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-200">Sound Design & Mixing</span>
+            <span class="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-200">Motion Graphics</span>
+            <span class="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-neutral-200">YouTube Analytics</span>
+          </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div id="tools" class="lg:col-span-6">
+          <div class="bg-[#0F1117] border border-white/[0.07] rounded-2xl p-6 sm:p-8">
+            <span class="text-xs font-bold tracking-[0.22em] uppercase text-[#38BDF8]">MY STACK</span>
+            <h3 class="font-display font-bold text-xl text-white mt-1 mb-6">Tools & Post-Production Suite</h3>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-black/50 border border-white/[0.06] hover:border-[#3B82F6]/50 transition">
+                <div class="w-9 h-9 rounded-lg bg-[#2563EB]/20 text-[#38BDF8] flex items-center justify-center font-display font-black text-sm mb-3">Pr</div>
+                <div class="text-sm font-semibold text-white">Premiere Pro</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Long-Form & Rhythm</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-black/50 border border-white/[0.06] hover:border-[#3B82F6]/50 transition">
+                <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-300 flex items-center justify-center font-display font-black text-sm mb-3">Ae</div>
+                <div class="text-sm font-semibold text-white">After Effects</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Motion & Callouts</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-black/50 border border-white/[0.06] hover:border-[#3B82F6]/50 transition">
+                <div class="w-9 h-9 rounded-lg bg-blue-500/15 text-blue-300 flex items-center justify-center font-display font-black text-sm mb-3">Cap</div>
+                <div class="text-sm font-semibold text-white">CapCut Pro</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Shorts & Captions</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-black/50 border border-white/[0.06] hover:border-[#3B82F6]/50 transition">
+                <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-300 flex items-center justify-center font-display font-black text-sm mb-3">Ps</div>
+                <div class="text-sm font-semibold text-white">Photoshop</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Thumbnail Concepts</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-black/50 border border-white/[0.06] hover:border-[#3B82F6]/50 transition">
+                <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-300 flex items-center justify-center font-display font-black text-sm mb-3">F.io</div>
+                <div class="text-sm font-semibold text-white">Frame.io</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Fast Client Reviews</div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-black/50 border border-white/[0.06] hover:border-[#3B82F6]/50 transition">
+                <div class="w-9 h-9 rounded-lg bg-[#2563EB]/20 text-[#3B82F6] flex items-center justify-center font-display font-black text-sm mb-3">YT</div>
+                <div class="text-sm font-semibold text-white">YT Studio</div>
+                <div class="text-[11px] text-neutral-400 mt-0.5">Retention Graphs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-24 max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="bg-[#0F1117] border border-white/[0.08] rounded-3xl p-7 sm:p-12 shadow-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-10">
+        <!-- Left Info Column -->
+        <div class="md:col-span-2 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold tracking-[0.25em] uppercase text-[#38BDF8]">LET'S SCALE</span>
+            <h2 class="font-display font-black text-3xl uppercase tracking-tight text-white mt-2 mb-4">
+              Get In Touch
+            </h2>
+            <p class="text-sm text-neutral-400 leading-relaxed mb-6">
+              Looking for a dedicated editor or content partner? Send over your channel link and goals—I respond within 24 hours.
+            </p>
+
+            <!-- Direct Copy Email Box -->
+            <div class="p-4 rounded-2xl bg-black/50 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-1">Direct Email</div>
+              <div class="flex items-center justify-between gap-2">
+                <a id="contact-email-display" href="mailto:jack.visentin@gmail.com" class="text-sm font-medium text-white hover:text-[#38BDF8] transition truncate">jack.visentin@gmail.com</a>
+                <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-[#2563EB] text-xs font-semibold text-white transition shrink-0">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-white/[0.07]">
+            <div class="flex items-center gap-2 text-xs text-sky-400 font-medium">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+              Available for Q2/Q3 Retainers & One-Off Edits
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <form id="contact-form" class="md:col-span-3 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Your Name</label>
+              <input type="text" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 focus:border-[#3B82F6] focus:outline-none text-sm text-white placeholder-neutral-600 transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Email Address</label>
+              <input type="email" required placeholder="alex@creator.com" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 focus:border-[#3B82F6] focus:outline-none text-sm text-white placeholder-neutral-600 transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-neutral-300 mb-1.5">What Do You Need?</label>
+            <select class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 focus:border-[#3B82F6] focus:outline-none text-sm text-white transition">
+              <option>Long-Form YouTube Editing (Monthly Retainer)</option>
+              <option>Short-Form Package (YouTube Shorts / Reels / TikTok)</option>
+              <option>Full-Stack Editing + Content Strategy</option>
+              <option>Single Trial Video Edit</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Channel Link & Project Details</label>
+            <textarea rows="3" required placeholder="Share your YouTube/TikTok handle, style references, and desired turnaround..." class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/10 focus:border-[#3B82F6] focus:outline-none text-sm text-white placeholder-neutral-600 transition"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-sm font-semibold shadow-lg shadow-[#2563EB]/25 transition">
+            Send Inquiry
+          </button>
+
+          <!-- Form Success Message Box (No alert()) -->
+          <div id="form-success" class="hidden p-4 rounded-xl bg-[#2563EB]/15 border border-[#3B82F6]/30 text-[#38BDF8] text-xs font-medium text-center">
+            Message received! Thanks for reaching out—Jack will reply to your channel details shortly.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/[0.06] py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 font-display font-black text-base uppercase tracking-tight">
+        <span class="w-2.5 h-2.5 rounded-sm bg-[#3B82F6]"></span>
+        <span id="footer-first-name" class="text-white">JACK</span><span id="footer-last-name" class="text-[#3B82F6]">VISENTIN</span>
+      </div>
+      <p class="text-xs text-neutral-500">
+        © <span id="year"></span> Jack Visentin. Built for creators.
+      </p>
+      <div class="flex items-center gap-5 text-xs text-neutral-400">
+        <a href="#long-form" class="hover:text-white transition">Long Form</a>
+        <a href="#short-form" class="hover:text-white transition">Short Form</a>
+        <a href="#strategy" class="hover:text-white transition">Strategy</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+        <button id="open-customizer-btn" type="button" class="text-neutral-500 hover:text-[#38BDF8] transition">Customize</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== VIDEO PREVIEW LIGHTBOX MODAL ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-3xl bg-[#0F1117] border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div>
+          <h4 id="modal-title" class="font-display font-bold text-base sm:text-lg text-white">Video Title</h4>
+          <p id="modal-meta" class="text-xs text-[#38BDF8] font-semibold">Category • Channel</p>
+        </div>
+        <button id="close-modal-btn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-neutral-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <!-- Video Player Container (Supports both YouTube/Vimeo Embeds & Direct .mp4 Files) -->
+      <div id="modal-player-wrapper" class="relative aspect-video bg-black flex items-center justify-center">
+        <iframe id="modal-iframe" class="w-full h-full hidden" src="" title="Video Preview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <video id="modal-video" class="w-full h-full hidden" controls playsinline></video>
+      </div>
+
+      <div class="p-5 bg-[#08090C] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p id="modal-notes" class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+          Edit breakdown notes go here.
+        </p>
+        <a href="#contact" onclick="closeVideoModal()" class="shrink-0 px-5 py-2.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-semibold text-center transition">
+          Book Similar Edit
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK CUSTOMIZER DRAWER (LIVE BRANDING EDITOR) ==================== -->
+  <div id="customizer-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#0F1117] border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between overflow-y-auto">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#38BDF8]"></i>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Customize Your Info</h3>
+        </div>
+        <button id="close-customizer-btn" class="p-1.5 rounded-lg bg-white/5 text-neutral-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-neutral-400 mb-5 leading-relaxed">
+        Preview your details live on the page before saving your HTML file to deploy on Vercel.
+      </p>
+
+      <div class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-neutral-300 mb-1">First Name</label>
+            <input id="input-first-name" type="text" value="JACK" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Last Name</label>
+            <input id="input-last-name" type="text" value="VISENTIN" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Role Subtitle</label>
+          <input id="input-subtitle" type="text" value="VIDEO EDITOR / YOUTUBE CREATOR / CONTENT STRATEGIST" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+        </div>
+
+        <!-- 3 Metrics Inputs -->
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Views</label>
+            <input id="input-stat-views" type="text" value="15M+" class="w-full px-2.5 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Years Exp.</label>
+            <input id="input-stat-exp" type="text" value="3" class="w-full px-2.5 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Shipped</label>
+            <input id="input-stat-videos" type="text" value="250+" class="w-full px-2.5 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Hero Bio</label>
+          <textarea id="input-bio" rows="3" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none">Crafting high-retention YouTube videos, scroll-stopping Shorts, and data-backed content strategy for creators and brands.</textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-neutral-300 mb-1">Contact Email</label>
+          <input id="input-email" type="email" value="jack.visentin@gmail.com" class="w-full px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white focus:border-[#3B82F6] focus:outline-none" />
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-5 border-t border-white/10 mt-6">
+      <button id="apply-customizer-btn" class="w-full py-3 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-bold uppercase tracking-wider transition">
+        Apply Preview Changes
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // =========================================================================
+    // === EDIT YOUR VIDEOS HERE (Swap in your real YouTube links or .mp4s) ===
+    // =========================================================================
+    // HOW TO ADD YOUR OWN VIDEOS:
+    // 1. For YouTube: Use "https://www.youtube.com/embed/YOUR_VIDEO_ID"
+    // 2. For Local MP4s: Put "my-edit.mp4" in the same folder as index.html and set videoUrl: "my-edit.mp4"
+    // 3. Thumbnails: Paste a YouTube thumbnail URL or local image path ("thumb1.jpg")
+
+    // SECTION 1: LONG FORM YOUTUBE (1. Financial/Analytical, 2. Video Essay, 3. Gaming)
+    const LONG_FORM_VIDEOS = [
+      {
+        categoryLabel: 'Financial / Analytical',
+        channel: '@FinTechExplained',
+        title: 'How One Tiny Design Flaw Cost $400M',
+        thumbnail: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        summary: 'Data-driven breakdown with animated charts, clear pacing, and structured analytical beats.',
+        modalNotes: 'Financial & analytical long-form edit featuring custom data callouts and clear narrative progression.'
+      },
+      {
+        categoryLabel: 'Video Essay',
+        channel: '@ChronoVault',
+        title: 'The Hidden Psychology of Luxury Watches',
+        thumbnail: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        summary: 'Narrative video essay shaped with layered B-roll, motion graphics, and cohesive sound design.',
+        modalNotes: 'Video essay edit focused on story structure, atmospheric pacing, and visual transitions.'
+      },
+      {
+        categoryLabel: 'Gaming',
+        channel: '@Northbound',
+        title: 'Surviving 72 Hours in the Arctic Circle',
+        thumbnail: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        summary: 'High-momentum gaming edit built around session highlights, tension arcs, and crisp SFX.',
+        modalNotes: 'Gaming long-form edit combining tight gameplay cuts, rising stakes, and clean audio mixing.'
+      }
+    ];
+
+    // SECTION 2: SHORT FORM YOUTUBE (1. Financial/Analytical, 2. Video Essay, 3. Gaming)
+    const SHORT_FORM_VIDEOS = [
+      {
+        categoryLabel: 'Financial / Analytical',
+        title: 'Why Most Retail Traders Miss the Shift',
+        thumbnail: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        modalNotes: 'Short-form financial breakdown with fast visual proof and concise captions.'
+      },
+      {
+        categoryLabel: 'Video Essay',
+        title: 'The Detail Everyone Misses in Modern Storytelling',
+        thumbnail: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        modalNotes: 'Short-form video essay condensed into a punchy vertical narrative arc.'
+      },
+      {
+        categoryLabel: 'Gaming',
+        title: 'Turning a Losing Match Around in 40 Seconds',
+        thumbnail: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=700&q=80',
+        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        modalNotes: 'Short-form gaming clip edited for immediate momentum and clean visual clarity.'
+      }
+    ];
+
+    // Render Long-Form & Short-Form Cards without extra metric/retention overlay badges
+    function renderPortfolioGrids() {
+      const longFormGrid = document.getElementById('long-form-grid');
+      if (longFormGrid) {
+        longFormGrid.innerHTML = LONG_FORM_VIDEOS.map((item, idx) => `
+          <article class="group bg-[#0F1117] border border-white/[0.07] hover:border-[#3B82F6]/60 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col">
+            <div class="relative aspect-video bg-neutral-900 overflow-hidden cursor-pointer" onclick="openVideoModalByIndex('long', ${idx})">
+              <img src="${item.thumbnail}" alt="${item.title}" onerror="this.src='https://placehold.co/1280x720/0F1117/3B82F6?text=YouTube+Edit'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-90 group-hover:opacity-100" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-[#2563EB] text-white flex items-center justify-center shadow-xl shadow-[#2563EB]/40 group-hover:scale-110 transition">
+                  <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                </div>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs text-neutral-400 mb-2">
+                  <span class="font-semibold text-[#38BDF8] uppercase tracking-wider">${item.categoryLabel}</span>
+                  <span class="truncate">${item.channel}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-[#3B82F6] transition mb-2">${item.title}</h3>
+                <p class="text-sm text-neutral-400 leading-relaxed">${item.summary}</p>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const shortFormGrid = document.getElementById('short-form-grid');
+      if (shortFormGrid) {
+        shortFormGrid.innerHTML = SHORT_FORM_VIDEOS.map((item, idx) => `
+          <div onclick="openVideoModalByIndex('short', ${idx})" class="group relative aspect-[9/16] rounded-2xl overflow-hidden bg-[#13161F] border border-white/10 hover:border-[#38BDF8] cursor-pointer transition-all duration-300">
+            <img src="${item.thumbnail}" alt="${item.title}" onerror="this.src='https://placehold.co/720x1280/13161F/38BDF8?text=Short+Form'" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 opacity-85" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-full bg-[#2563EB]/90 text-white flex items-center justify-center shadow-lg shadow-[#2563EB]/40 group-hover:scale-110 transition">
+                <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-3.5 inset-x-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8] mb-1">${item.categoryLabel}</div>
+              <h4 class="font-display font-bold text-sm text-white leading-snug">${item.title}</h4>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderIcons();
+    }
+
+    renderPortfolioGrids();
+    window.addEventListener('DOMContentLoaded', renderIcons);
+    window.addEventListener('load', renderIcons);
+
+    // Initialize footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 2. Ambient Lighting / Theme Button Toggle
+    const ambientToggle = document.getElementById('ambient-toggle');
+    ambientToggle.addEventListener('click', () => {
+      document.body.classList.toggle('ambient-glow');
+    });
+
+    // 3. Video Lightbox Modal Logic (Supports YouTube/Vimeo embeds AND local .mp4 files)
+    const videoModal = document.getElementById('video-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalNotes = document.getElementById('modal-notes');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalVideo = document.getElementById('modal-video');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openVideoModalByIndex(type, index) {
+      const item = type === 'long' ? LONG_FORM_VIDEOS[index] : SHORT_FORM_VIDEOS[index];
+      if (!item) return;
+
+      const metaText = type === 'long'
+        ? `${item.categoryLabel} • ${item.channel}`
+        : `Short Form YouTube • ${item.categoryLabel}`;
+
+      openVideoModal(item.title, metaText, item.modalNotes, item.videoUrl);
+    }
+
+    function openVideoModal(title, meta, notes, videoUrl) {
+      modalTitle.textContent = title;
+      modalMeta.textContent = meta;
+      modalNotes.textContent = notes;
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)) {
+        modalIframe.classList.add('hidden');
+        modalIframe.src = '';
+        modalVideo.classList.remove('hidden');
+        modalVideo.src = videoUrl;
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.pause();
+        modalVideo.classList.add('hidden');
+        modalVideo.src = '';
+        modalIframe.classList.remove('hidden');
+        modalIframe.src = videoUrl;
+      }
+
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      modalIframe.src = '';
+      modalVideo.pause();
+      modalVideo.src = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
+
+    // 4. Copy Email Button
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    copyEmailBtn.addEventListener('click', () => {
+      const emailText = document.getElementById('contact-email-display').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      copyEmailBtn.textContent = 'Copied!';
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'Copy';
+      }, 2000);
+    });
+
+    // 5. Contact Form Submission Feedback
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 5000);
+    });
+
+    // 6. Live Branding Customizer Drawer
+    const customizerDrawer = document.getElementById('customizer-drawer');
+    const openCustomizerBtn = document.getElementById('open-customizer-btn');
+    const closeCustomizerBtn = document.getElementById('close-customizer-btn');
+    const applyCustomizerBtn = document.getElementById('apply-customizer-btn');
+
+    function openDrawer() {
+      customizerDrawer.classList.remove('translate-x-full');
+      mobileMenu.classList.add('hidden');
+    }
+    function closeDrawer() {
+      customizerDrawer.classList.add('translate-x-full');
+    }
+
+    if (openCustomizerBtn) openCustomizerBtn.addEventListener('click', openDrawer);
+    closeCustomizerBtn.addEventListener('click', closeDrawer);
+
+    applyCustomizerBtn.addEventListener('click', () => {
+      const first = document.getElementById('input-first-name').value.trim() || 'JACK';
+      const last = document.getElementById('input-last-name').value.trim() || 'VISENTIN';
+      const sub = document.getElementById('input-subtitle').value.trim();
+      const bio = document.getElementById('input-bio').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const views = document.getElementById('input-stat-views').value.trim();
+      const exp = document.getElementById('input-stat-exp').value.trim();
+      const videos = document.getElementById('input-stat-videos').value.trim();
+
+      document.getElementById('hero-first-name').textContent = first;
+      document.getElementById('hero-last-name').textContent = last;
+      document.getElementById('footer-first-name').textContent = first;
+      document.getElementById('footer-last-name').textContent = last;
+
+      if (sub) document.getElementById('hero-subtitle').textContent = sub;
+      if (bio) document.getElementById('hero-bio').textContent = bio;
+      if (email) {
+        const emailDisplay = document.getElementById('contact-email-display');
+        emailDisplay.textContent = email;
+        emailDisplay.href = 'mailto:' + email;
+        document.getElementById('hero-mailto-link').href = 'mailto:' + email;
+      }
+      if (views) document.getElementById('stat-views-val').textContent = views;
+      if (exp) document.getElementById('stat-exp-val').textContent = exp;
+      if (videos) document.getElementById('stat-videos-val').textContent = videos;
+
+      closeDrawer();
+    });
+  </script>
+</body>
+</html>
