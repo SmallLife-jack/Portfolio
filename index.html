@@ -3,845 +3,1035 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jack Visentin — Video Editor & Content Strategist</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Jack Visentin | Video Editor &amp; Content Strategist</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Safe Icon Initialization Guard -->
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            bg: '#0C0D0F',
-            surface: '#121417',
-            surface2: '#171A1E',
-            border: '#222428',
-            accent: '#EA580C',
-            accentHover: '#C2410C',
-          }
+    function renderIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
         }
+      } catch (err) {
+        // Fallback if CDN icon script is delayed
       }
-    };
+    }
   </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer onload="renderIcons()"></script>
+
   <style>
+    :root {
+      --bg-base: #0C0D0F;
+      --bg-surface: #121417;
+      --bg-surface-hover: #181A1F;
+      --border-hairline: #222428;
+      --border-strong: #2E3238;
+      --accent-orange: #EA580C;
+      --accent-orange-bright: #F97316;
+      --accent-orange-hover: #C2410C;
+      --text-primary: #F3F4F6;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #0C0D0F;
-      color: #F4F4F5;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Layout Helpers (guaranteed multi-column horizontal alignment) */
-    .container-main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
     }
 
-    .nav-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background-color: rgba(12, 13, 15, 0.94);
-      border-bottom: 1px solid #222428;
+    /* Self-contained structural containers & horizontal grids (prevents vertical stacking even offline) */
+    .site-container {
+      width: 100%;
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 68px;
+
+    .nav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 4rem;
     }
-    .nav-links {
-      display: flex;
+
+    .nav-links-row {
+      display: none;
       align-items: center;
-      gap: 28px;
-    }
-    @media (max-width: 640px) {
-      .nav-links .hide-mobile { display: none; }
-      .nav-links { gap: 16px; }
+      gap: 2rem;
     }
 
-    .hero-section {
-      position: relative;
-      padding-top: 148px;
-      padding-bottom: 92px;
-      border-bottom: 1px solid #222428;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=2000&q=80');
-      background-size: cover;
-      background-position: center;
-      filter: grayscale(100%) contrast(1.1);
-      opacity: 0.16;
-      pointer-events: none;
-    }
-    .hero-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(12,13,15,0.65) 0%, rgba(12,13,15,0.88) 65%, #0C0D0F 100%);
-      pointer-events: none;
+    @media (min-width: 768px) {
+      .nav-links-row {
+        display: flex;
+      }
+      .mobile-only-btn {
+        display: none !important;
+      }
     }
 
-    /* 3-Box Metrics Strip */
+    /* Horizontal 3-Column Metrics Strip */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid #222428;
-      background-color: #121417;
+      grid-template-columns: 1fr;
     }
-    .metric-box {
-      padding: 24px 28px;
-      border-right: 1px solid #222428;
-      display: flex;
-      align-items: center;
-    }
-    .metric-box:last-child {
-      border-right: none;
-    }
-    @media (max-width: 768px) {
+
+    @media (min-width: 640px) {
       .metrics-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .metric-box {
-        border-right: none;
-        border-bottom: 1px solid #222428;
-      }
-      .metric-box:last-child {
-        border-bottom: none;
+      .metrics-grid > div + div {
+        border-left: 1px solid var(--border-hairline);
       }
     }
 
-    /* 3-Column Portfolio Grids */
+    @media (max-width: 639px) {
+      .metrics-grid > div + div {
+        border-top: 1px solid var(--border-hairline);
+      }
+    }
+
+    /* Horizontal 3-Column Video & Strategy Grids */
     .three-col-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
-    .short-col-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      max-width: 960px;
-    }
-    @media (max-width: 900px) {
-      .three-col-grid, .short-col-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    @media (max-width: 600px) {
-      .three-col-grid, .short-col-grid {
-        grid-template-columns: 1fr;
+
+    @media (min-width: 640px) {
+      .short-col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    /* Video Card */
-    .video-card {
-      background-color: #121417;
-      border: 1px solid #222428;
-      border-radius: 3px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-    .video-card:hover {
-      border-color: #EA580C;
-      background-color: #171A1E;
-    }
-    .video-card:hover .thumb-img {
-      transform: scale(1.02);
-    }
-    .thumb-wrap-16x9 {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background-color: #090A0C;
-      overflow: hidden;
-      border-bottom: 1px solid #222428;
-    }
-    .thumb-wrap-9x16 {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      background-color: #090A0C;
-      overflow: hidden;
-      border-bottom: 1px solid #222428;
-    }
-    .thumb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .play-badge {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      background-color: rgba(12, 13, 15, 0.9);
-      border: 1px solid #2E3238;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #F4F4F5;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
-    }
-    .video-card:hover .play-badge {
-      background-color: #EA580C;
-      border-color: #EA580C;
-      color: #FFFFFF;
+    @media (min-width: 768px) {
+      .three-col-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
-    /* About & Tools 2-Column Split */
+    /* Horizontal 2-Column Split Grids (About/Tools & Contact) */
     .two-col-split {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: start;
-    }
-    @media (max-width: 860px) {
-      .two-col-split {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
+      grid-template-columns: 1fr;
+      gap: 3rem;
     }
 
-    /* About Bio + Headshot Inner Layout */
-    .about-inner-grid {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    @media (max-width: 560px) {
-      .about-inner-grid {
-        grid-template-columns: 1fr;
+    @media (min-width: 1024px) {
+      .two-col-split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-    }
-    .headshot-frame {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background-color: #121417;
-      border: 1px solid #222428;
-      border-radius: 3px;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .headshot-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      .contact-split {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 3rem;
+      }
     }
 
     .tools-subgrid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background-color: var(--border-hairline);
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      overflow: hidden;
     }
-    @media (max-width: 480px) {
+
+    @media (min-width: 640px) {
       .tools-subgrid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    /* Contact 2-Column Split */
-    .contact-split {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 48px;
-      align-items: start;
-    }
-    @media (max-width: 860px) {
-      .contact-split {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
+    .aspect-16-9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000000;
+      overflow: hidden;
     }
 
-    /* Modals & Drawers */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background-color: rgba(0, 0, 0, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open {
-      display: flex;
+    .aspect-9-16 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background-color: #000000;
+      overflow: hidden;
     }
 
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background-color: rgba(0, 0, 0, 0.72);
-      display: none;
-      justify-content: flex-end;
+    /* Monotone Video Editing Timeline & Post-Production Studio Hero Backdrop */
+    .hero-backdrop {
+      position: relative;
+      background-color: #0C0D0F;
+      isolation: isolate;
     }
-    .drawer-backdrop.open {
-      display: flex;
+
+    .hero-backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(12, 13, 15, 0.94) 0%,
+          rgba(12, 13, 15, 0.78) 55%,
+          rgba(12, 13, 15, 0.62) 100%
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(12, 13, 15, 0.55) 0%,
+          rgba(12, 13, 15, 0.35) 50%,
+          #0C0D0F 100%
+        ),
+        url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44a?auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%) contrast(1.15);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* High-contrast daylight sheet toggle */
+    body.light-sheet {
+      --bg-base: #F6F7F9;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #F0F2F5;
+      --border-hairline: #D8DCE3;
+      --border-strong: #BFC5D0;
+      --text-primary: #111318;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+    }
+
+    body.light-sheet .hero-backdrop {
+      background-color: #F6F7F9;
+    }
+
+    body.light-sheet .hero-backdrop::before {
+      background-image:
+        linear-gradient(
+          to right,
+          rgba(246, 247, 249, 0.94) 0%,
+          rgba(246, 247, 249, 0.8) 60%,
+          rgba(246, 247, 249, 0.68) 100%
+        ),
+        url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44a?auto=format&fit=crop&w=2000&q=80');
+      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.2;
     }
   </style>
 </head>
-<body>
+<body class="selection:bg-[#EA580C] selection:text-white">
 
-  <!-- TOP NAVIGATION -->
-  <header class="nav-bar">
-    <div class="nav-inner">
-      <a href="#" class="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-white flex items-center gap-2.5 no-underline">
-        <span class="inline-block w-2 h-2 bg-accent"></span>
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[var(--bg-base)] border-b border-[var(--border-hairline)]">
+    <div class="site-container nav-row">
+      <!-- Top-Left: Clean Uppercase "VIDEO EDITOR" -->
+      <a href="#" class="font-mono-tech text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[var(--text-primary)] flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 bg-[#EA580C] rounded-[2px]"></span>
         <span>VIDEO EDITOR</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#long-form" class="hide-mobile text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">Long Form</a>
-        <a href="#short-form" class="hide-mobile text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">Short Form</a>
-        <a href="#about" class="hide-mobile text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">About</a>
-        <a href="#contact" class="px-4 py-2 bg-accent hover:bg-accentHover text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors">
-          Contact
-        </a>
+      <!-- Horizontal Desktop Navigation Links -->
+      <nav class="nav-links-row font-mono-tech text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)]">
+        <a href="#work" class="hover:text-[var(--text-primary)] transition-colors">Work</a>
+        <a href="#about" class="hover:text-[var(--text-primary)] transition-colors">About</a>
+        <a href="#tools" class="hover:text-[var(--text-primary)] transition-colors">Tools</a>
+        <a href="#contact" class="px-4 py-2 rounded-[2px] bg-[#EA580C] hover:bg-[#C2410C] text-[#FFFFFF] font-bold tracking-[0.14em] transition-colors">Contact</a>
       </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle Surface Contrast" title="Toggle Dark / Light Sheet" class="w-9 h-9 rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+          <i data-lucide="contrast" class="w-4 h-4"></i>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="mobile-only-btn w-9 h-9 rounded-[3px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-center text-[var(--text-secondary)]">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-4 space-y-3 font-mono-tech text-xs tracking-[0.16em] uppercase">
+      <a href="#work" class="block py-1 text-[var(--text-primary)]">Work</a>
+      <a href="#about" class="block py-1 text-[var(--text-secondary)]">About</a>
+      <a href="#tools" class="block py-1 text-[var(--text-secondary)]">Tools</a>
+      <a href="#contact" class="inline-block px-4 py-2 rounded-[2px] bg-[#EA580C] hover:bg-[#C2410C] text-[#FFFFFF] font-bold">Contact</a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="hero-vignette"></div>
-
-    <div class="container-main relative z-10">
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-backdrop border-b border-[var(--border-hairline)]">
+    <div class="site-container py-24 sm:py-32">
       <div class="max-w-3xl">
-        <p id="hero-role" class="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-4">
-          VIDEO EDITOR / YOUTUBE CONTENT STRATEGIST
+        <!-- Role Eyebrow -->
+        <p id="hero-subtitle" class="font-mono-tech text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase text-[var(--text-secondary)] mb-5">
+          YOUTUBE EDITOR / SHORT-FORM / CONTENT STRATEGY
         </p>
 
-        <h1 id="hero-name" class="font-extrabold uppercase tracking-tight text-white leading-[1.04] mb-5" style="font-size: clamp(2.4rem, 5.8vw, 4.4rem);">
-          JACK VISENTIN
+        <!-- Balanced Headline -->
+        <h1 style="font-size: clamp(2.4rem, 5.5vw, 4.5rem);" class="font-extrabold uppercase tracking-[-0.03em] leading-[0.98] mb-6 select-none">
+          <span id="hero-first-name" class="block text-[var(--text-primary)]">JACK</span>
+          <span id="hero-last-name" class="block text-[#EA580C]">VISENTIN</span>
         </h1>
 
-        <p id="hero-bio" class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
-          Crafting high-retention YouTube long-form edits, Shorts, and Reels engineered around pacing, narrative clarity, and audience retention.
+        <!-- Concise Editorial Bio -->
+        <p id="hero-bio" class="max-w-xl text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-9">
+          Editing high-retention YouTube videos, fast-paced Shorts, and structured content systems built to turn viewer attention into measurable channel growth.
         </p>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <a href="#long-form" class="inline-flex items-center gap-2.5 px-6 py-3 bg-accent hover:bg-accentHover text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <!-- Single Primary Burnt-Orange CTA Button -->
+        <div class="flex flex-wrap items-center gap-6 mb-10">
+          <a href="#work" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-[3px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono-tech text-xs font-semibold tracking-[0.14em] uppercase transition-colors">
             <span>View Selected Work</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Minimalist Social Icon Row -->
+        <div class="flex items-center gap-5 text-[var(--text-secondary)]">
+          <a href="#work" aria-label="YouTube" class="hover:text-[var(--text-primary)] transition-colors">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+          </a>
+          <a href="#work" aria-label="Instagram" class="hover:text-[var(--text-primary)] transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#work" aria-label="X / Twitter" class="hover:text-[var(--text-primary)] transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </a>
+          <a id="hero-mailto-link" href="mailto:jack.visentin@gmail.com" aria-label="Email" class="hover:text-[var(--text-primary)] transition-colors">
+            <i data-lucide="mail" class="w-4 h-4"></i>
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- 3-BOX METRICS STRIP -->
-      <div class="metrics-grid mt-14">
-        <div class="metric-box">
-          <span id="stat-1" class="font-mono text-lg sm:text-xl font-semibold text-white tracking-tight">15,000,000+ views</span>
+  <!-- ==================== HORIZONTAL 3-COLUMN METRICS BAR (TITLE-FREE BOXES) ==================== -->
+  <section class="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="site-container px-0">
+      <div class="metrics-grid">
+        <div class="px-6 py-7 flex items-center">
+          <p id="stat-views-line" class="font-mono-tech text-base sm:text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+            <span class="text-[#EA580C] font-bold">15,000,000+</span> views
+          </p>
         </div>
-        <div class="metric-box">
-          <span id="stat-2" class="font-mono text-lg sm:text-xl font-semibold text-white tracking-tight">3+ years experience</span>
+
+        <div class="px-6 py-7 flex items-center">
+          <p id="stat-exp-line" class="font-mono-tech text-base sm:text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+            <span class="text-[#EA580C] font-bold">3+</span> years experience
+          </p>
         </div>
-        <div class="metric-box">
-          <span id="stat-3" class="font-mono text-lg sm:text-xl font-semibold text-white tracking-tight">250+ videos shipped</span>
+
+        <div class="px-6 py-7 flex items-center">
+          <p id="stat-videos-line" class="font-mono-tech text-base sm:text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+            <span class="text-[#EA580C] font-bold">250+</span> videos shipped
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 01 | LONG FORM YOUTUBE VIDEOS -->
-  <section id="long-form" class="py-20 border-b border-border">
-    <div class="container-main">
-      <div class="mb-9">
-        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent block mb-2">01 |</span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Long Form YouTube Videos</h2>
+  <!-- ==================== SELECTED WORK (#work) ==================== -->
+  <section id="work" class="border-b border-[var(--border-hairline)]">
+    <div class="site-container py-20 sm:py-24">
+
+      <!-- Section A: Long Form YouTube Videos (Horizontal 3-Column 16:9 Grid) -->
+      <div class="mb-20">
+        <div class="pb-5 mb-8 border-b border-[var(--border-hairline)]">
+          <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#EA580C] block mb-1.5">
+            01 / LONG FORM
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+            Long Form YouTube Videos
+          </h2>
+        </div>
+
+        <div id="long-form-grid" class="three-col-grid"></div>
       </div>
 
-      <div id="long-form-grid" class="three-col-grid">
-        <!-- Populated by JavaScript -->
+      <!-- Section B: Short Form YouTube Videos (Horizontal 3-Column 9:16 Grid) -->
+      <div>
+        <div class="pb-5 mb-8 border-b border-[var(--border-hairline)]">
+          <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#EA580C] block mb-1.5">
+            02 / SHORT FORM
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+            Short Form YouTube Videos
+          </h2>
+        </div>
+
+        <div id="short-form-grid" class="three-col-grid short-col-grid"></div>
       </div>
+
     </div>
   </section>
 
-  <!-- 02 | SHORT FORM YOUTUBE VIDEOS -->
-  <section id="short-form" class="py-20 border-b border-border">
-    <div class="container-main">
-      <div class="mb-9">
-        <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent block mb-2">02 |</span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Short Form YouTube Videos</h2>
-      </div>
-
-      <div id="short-form-grid" class="short-col-grid">
-        <!-- Populated by JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 | ABOUT & TOOLS -->
-  <section id="about" class="py-20 border-b border-border">
-    <div class="container-main">
+  <!-- ==================== ABOUT & TOOLS SECTION (#about / #tools) ==================== -->
+  <section id="about" class="border-b border-[var(--border-hairline)]">
+    <div class="site-container py-20 sm:py-24">
       <div class="two-col-split">
-        <!-- Left: Headshot + Bio -->
-        <div>
-          <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent block mb-2">03 |</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-6">About</h2>
 
-          <div class="about-inner-grid">
-            <!-- Headshot Portrait Slot -->
-            <div>
-              <div class="headshot-frame">
-                <!-- Replace src="" below with your headshot file (e.g., src="headshot.jpg") or use the Customize panel -->
-                <img id="about-headshot" src="" alt="Jack Visentin Headshot" class="hidden" onload="this.classList.remove('hidden'); document.getElementById('headshot-placeholder').classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('headshot-placeholder').classList.remove('hidden');" />
-                <div id="headshot-placeholder" class="text-center px-4">
-                  <svg class="mx-auto mb-2.5 text-zinc-600" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6"></path>
-                  </svg>
-                  <span class="block font-mono text-[11px] uppercase tracking-wider text-zinc-500">Your Headshot</span>
-                  <span class="block font-mono text-[10px] text-zinc-600 mt-1">4:5 Portrait</span>
-                </div>
+        <!-- About Column -->
+        <div>
+          <div class="pb-5 mb-6 border-b border-[var(--border-hairline)]">
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#EA580C] block mb-1.5">
+              03 / ABOUT &amp; WORKFLOW
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+              About
+            </h2>
+          </div>
+
+          <p id="about-copy" class="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed mb-4">
+            I'm <strong>Jack Visentin</strong>, a YouTube-focused video editor and content strategist with 3+ years of experience shaping raw footage into clear, high-retention narratives.
+          </p>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-8">
+            My process treats editing as structural storytelling: eliminating dead air, pacing visual pattern interrupts around audience drop-off points, and pairing sound design with deliberate motion graphics.
+          </p>
+
+          <!-- Workflow Principles Grid -->
+          <div class="tools-subgrid">
+            <div class="bg-[var(--bg-surface)] p-4">
+              <div class="font-mono-tech text-[10px] text-[#EA580C] mb-1">01</div>
+              <div class="text-xs font-semibold text-[var(--text-primary)]">Retention-First Pacing</div>
+            </div>
+            <div class="bg-[var(--bg-surface)] p-4">
+              <div class="font-mono-tech text-[10px] text-[#EA580C] mb-1">02</div>
+              <div class="text-xs font-semibold text-[var(--text-primary)]">Layered Sound Design</div>
+            </div>
+            <div class="bg-[var(--bg-surface)] p-4">
+              <div class="font-mono-tech text-[10px] text-[#EA580C] mb-1">03</div>
+              <div class="text-xs font-semibold text-[var(--text-primary)]">Custom Motion Callouts</div>
+            </div>
+            <div class="bg-[var(--bg-surface)] p-4">
+              <div class="font-mono-tech text-[10px] text-[#EA580C] mb-1">04</div>
+              <div class="text-xs font-semibold text-[var(--text-primary)]">Reliable Turnarounds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools Column (#tools — Premiere Pro, After Effects, CapCut Pro, Photoshop, Audition, Notion) -->
+        <div id="tools">
+          <div class="pb-5 mb-6 border-b border-[var(--border-hairline)]">
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#EA580C] block mb-1.5">
+              POST-PRODUCTION SUITE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--text-primary)]">
+              Tools
+            </h2>
+          </div>
+
+          <div class="tools-subgrid">
+            <div class="bg-[var(--bg-surface)] p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[var(--text-primary)]">Adobe Premiere Pro</span>
+                <span class="font-mono-tech text-[11px] text-[#EA580C] font-semibold">PR</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Primary timeline assembly, multi-cam cutting, and narrative pacing.</p>
+            </div>
+
+            <div class="bg-[var(--bg-surface)] p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[var(--text-primary)]">After Effects</span>
+                <span class="font-mono-tech text-[11px] text-[#EA580C] font-semibold">AE</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Animated charts, UI callouts, map sequences, and kinetic titles.</p>
+            </div>
+
+            <div class="bg-[var(--bg-surface)] p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[var(--text-primary)]">CapCut Pro</span>
+                <span class="font-mono-tech text-[11px] text-[#EA580C] font-semibold">CC</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Rapid vertical pacing, dynamic captions, and Shorts/Reels workflows.</p>
+            </div>
+
+            <div class="bg-[var(--bg-surface)] p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[var(--text-primary)]">Adobe Photoshop</span>
+                <span class="font-mono-tech text-[11px] text-[#EA580C] font-semibold">PS</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Custom visual assets, thumbnail mockups, and composite cutouts.</p>
+            </div>
+
+            <div class="bg-[var(--bg-surface)] p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[var(--text-primary)]">Adobe Audition</span>
+                <span class="font-mono-tech text-[11px] text-[#EA580C] font-semibold">AU</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Dialogue cleanup, vocal leveling, and layered sound effect mixing.</p>
+            </div>
+
+            <div class="bg-[var(--bg-surface)] p-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold text-[var(--text-primary)]">Notion</span>
+                <span class="font-mono-tech text-[11px] text-[#EA580C] font-semibold">NT</span>
+              </div>
+              <p class="text-xs text-[var(--text-secondary)]">Content calendars, retention audit logs, and script packaging boards.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION (#contact) ==================== -->
+  <section id="contact" class="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="site-container py-20 sm:py-24">
+      <div class="contact-split space-y-12 lg:space-y-0">
+
+        <!-- Direct Contact Column -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#EA580C] block mb-1.5">
+              04 / INQUIRIES &amp; BOOKINGS
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--text-primary)] mb-4">
+              Contact
+            </h2>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-8">
+              Available for ongoing YouTube retainers, short-form packages, and flagship edits. Send your channel link and target upload schedule.
+            </p>
+
+            <!-- Direct Email Box with One-Click Copy -->
+            <div class="p-4 bg-[var(--bg-base)] border border-[var(--border-hairline)] rounded-[3px]">
+              <div class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)] mb-2">
+                DIRECT EMAIL
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <a id="contact-email-display" href="mailto:jack.visentin@gmail.com" class="font-mono-tech text-xs sm:text-sm text-[var(--text-primary)] hover:text-[#F97316] transition-colors truncate">
+                  jack.visentin@gmail.com
+                </a>
+                <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[#EA580C] font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-primary)] transition-colors shrink-0">
+                  COPY
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-[var(--border-hairline)] font-mono-tech text-xs text-[var(--text-secondary)] flex items-center gap-2.5">
+            <span class="w-2 h-2 bg-[#EA580C] inline-block"></span>
+            <span>STATUS: ACCEPTING NEW CLIENT PROJECTS</span>
+          </div>
+        </div>
+
+        <!-- Inquiry Form Column -->
+        <div>
+          <form id="contact-form" class="bg-[var(--bg-base)] border border-[var(--border-hairline)] rounded-[4px] p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="sender-name" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                  Name
+                </label>
+                <input id="sender-name" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 rounded-[3px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] focus:border-[#EA580C] focus:outline-none text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors" />
+              </div>
+
+              <div>
+                <label for="sender-email" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                  Email
+                </label>
+                <input id="sender-email" type="email" required placeholder="alex@channel.com" class="w-full px-3.5 py-2.5 rounded-[3px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] focus:border-[#EA580C] focus:outline-none text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors" />
               </div>
             </div>
 
-            <!-- Bio Copy -->
             <div>
-              <p id="about-p1" class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
-                I'm Jack Visentin, a video editor and YouTube content strategist focused on turning raw recordings into tight, high-retention stories. Over the past 3+ years, I've partnered with creators across finance, documentary essays, and gaming to elevate pacing, sound design, and packaging.
-              </p>
-              <p id="about-p2" class="text-zinc-400 text-sm leading-relaxed">
-                Every cut is intentional: cutting dead air before viewers click away, building clear visual motion graphics for complex topics, and structuring vertical Shorts so the first two seconds lock attention.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Editing Stack -->
-        <div>
-          <span class="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500 block mb-2">STACK</span>
-          <h3 class="text-xl font-bold tracking-tight text-white mb-6">Software & Workflow</h3>
-
-          <div class="tools-subgrid">
-            <div class="p-4 bg-surface border border-border rounded-[2px]">
-              <div class="font-mono text-xs text-accent mb-1">NLE</div>
-              <div class="font-semibold text-sm text-white">Adobe Premiere Pro</div>
-              <div class="text-xs text-zinc-500 mt-0.5">Long-form assembly & pacing</div>
+              <label for="project-scope" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                Scope
+              </label>
+              <select id="project-scope" class="w-full px-3.5 py-2.5 rounded-[3px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] focus:border-[#EA580C] focus:outline-none text-sm text-[var(--text-primary)] transition-colors">
+                <option>Long-Form YouTube Editing (Monthly Retainer)</option>
+                <option>Short-Form Package (YouTube Shorts / Reels / TikTok)</option>
+                <option>Full-Stack Editing + Content Strategy</option>
+                <option>Single Trial Video Edit</option>
+              </select>
             </div>
 
-            <div class="p-4 bg-surface border border-border rounded-[2px]">
-              <div class="font-mono text-xs text-accent mb-1">MOTION</div>
-              <div class="font-semibold text-sm text-white">After Effects</div>
-              <div class="text-xs text-zinc-500 mt-0.5">Data charts, maps & typography</div>
-            </div>
-
-            <div class="p-4 bg-surface border border-border rounded-[2px]">
-              <div class="font-mono text-xs text-accent mb-1">SHORT FORM</div>
-              <div class="font-semibold text-sm text-white">CapCut Pro</div>
-              <div class="text-xs text-zinc-500 mt-0.5">Fast vertical turns & captions</div>
-            </div>
-
-            <div class="p-4 bg-surface border border-border rounded-[2px]">
-              <div class="font-mono text-xs text-accent mb-1">PACKAGING</div>
-              <div class="font-semibold text-sm text-white">Adobe Photoshop</div>
-              <div class="text-xs text-zinc-500 mt-0.5">Thumbnail concepts & compositing</div>
-            </div>
-
-            <div class="p-4 bg-surface border border-border rounded-[2px]">
-              <div class="font-mono text-xs text-accent mb-1">AUDIO</div>
-              <div class="font-semibold text-sm text-white">Adobe Audition</div>
-              <div class="text-xs text-zinc-500 mt-0.5">Dialogue cleanup & SFX mixing</div>
-            </div>
-
-            <div class="p-4 bg-surface border border-border rounded-[2px]">
-              <div class="font-mono text-xs text-accent mb-1">STRATEGY</div>
-              <div class="font-semibold text-sm text-white">Notion & Analytics</div>
-              <div class="text-xs text-zinc-500 mt-0.5">Retention audits & scripting</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 | CONTACT -->
-  <section id="contact" class="py-20">
-    <div class="container-main">
-      <div class="contact-split">
-        <!-- Left Info -->
-        <div>
-          <span class="font-mono text-xs uppercase tracking-[0.18em] text-accent block mb-2">04 |</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">Get In Touch</h2>
-          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
-            Looking for a dedicated editor for your YouTube channel or short-form pipeline? Reach out directly via email or send a quick project note.
-          </p>
-
-          <div class="p-4 bg-surface border border-border rounded-[2px] flex items-center justify-between gap-4">
             <div>
-              <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500 mb-0.5">Direct Email</div>
-              <a id="contact-email-link" href="mailto:jack.visentin@gmail.com" class="font-mono text-sm text-white hover:text-accent transition-colors">
-                jack.visentin@gmail.com
-              </a>
+              <label for="project-notes" class="block font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mb-2">
+                Channel URL &amp; Project Details
+              </label>
+              <textarea id="project-notes" rows="4" required placeholder="Include your YouTube channel link, reference pacing style, and desired turnaround..." class="w-full px-3.5 py-2.5 rounded-[3px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] focus:border-[#EA580C] focus:outline-none text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors"></textarea>
             </div>
-            <button type="button" onclick="copyEmail()" id="copy-btn" class="px-3.5 py-2 bg-surface2 hover:bg-accent text-zinc-200 hover:text-white border border-border hover:border-accent font-mono text-xs uppercase tracking-wider rounded-[2px] transition-colors">
-              Copy
+
+            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-[3px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] transition-colors">
+              SEND INQUIRY
             </button>
-          </div>
+
+            <!-- Inline Confirmation Box -->
+            <div id="form-success" class="hidden p-4 rounded-[3px] bg-[var(--bg-surface)] border border-[#EA580C] font-mono-tech text-xs text-[var(--text-primary)]">
+              INQUIRY LOGGED | Thank you. Jack will review your channel details and respond within 24 hours.
+            </div>
+          </form>
         </div>
 
-        <!-- Right Form -->
-        <form onsubmit="handleContactSubmit(event)" class="p-6 sm:p-7 bg-surface border border-border rounded-[2px] space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Name</label>
-              <input type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-accent rounded-[2px] text-sm text-white outline-none" />
-            </div>
-            <div>
-              <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Email</label>
-              <input type="email" required placeholder="alex@channel.com" class="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-accent rounded-[2px] text-sm text-white outline-none" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Format Needed</label>
-            <select class="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-accent rounded-[2px] text-sm text-white outline-none">
-              <option>Long-Form YouTube Editing</option>
-              <option>Short-Form (Shorts / Reels / TikTok)</option>
-              <option>Full Channel Package (Long + Short Form)</option>
-              <option>Content Strategy & Retention Audit</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400 mb-1.5">Project Details</label>
-            <textarea rows="3" required placeholder="Channel link, upload frequency, and editing style..." class="w-full px-3.5 py-2.5 bg-bg border border-border focus:border-accent rounded-[2px] text-sm text-white outline-none resize-none"></textarea>
-          </div>
-
-          <button type="submit" class="w-full py-3 bg-accent hover:bg-accentHover text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] transition-colors">
-            Send Inquiry
-          </button>
-
-          <p id="form-feedback" class="hidden font-mono text-xs text-accent pt-1">
-            Message received. You can also reach me directly at jack.visentin@gmail.com.
-          </p>
-        </form>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-border py-8 bg-bg">
-    <div class="container-main flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-mono text-xs text-zinc-500">
-        © <span id="footer-year"></span> <span id="footer-name">JACK VISENTIN</span>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[var(--bg-base)] py-8">
+    <div class="site-container flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-tech text-xs text-[var(--text-muted)]">
+      <div class="uppercase tracking-wider">
+        <span id="footer-first-name" class="text-[var(--text-primary)] font-bold">JACK</span>
+        <span id="footer-last-name" class="text-[#EA580C] font-bold">VISENTIN</span>
+        <span class="ml-2">© <span id="year"></span></span>
       </div>
 
-      <div class="flex items-center gap-6 font-mono text-xs text-zinc-500">
-        <a href="#long-form" class="hover:text-white transition-colors">Long Form</a>
-        <a href="#short-form" class="hover:text-white transition-colors">Short Form</a>
-        <a href="#about" class="hover:text-white transition-colors">About</a>
-        <button type="button" onclick="toggleDrawer(true)" class="text-zinc-400 hover:text-accent transition-colors">
+      <div class="flex items-center gap-6 uppercase tracking-wider">
+        <a href="#work" class="hover:text-[var(--text-primary)] transition-colors">Work</a>
+        <a href="#about" class="hover:text-[var(--text-primary)] transition-colors">About</a>
+        <a href="#tools" class="hover:text-[var(--text-primary)] transition-colors">Tools</a>
+        <a href="#contact" class="hover:text-[var(--text-primary)] transition-colors">Contact</a>
+        <button id="open-customizer-btn" type="button" class="text-[var(--text-muted)] hover:text-[#F97316] uppercase tracking-wider transition-colors">
           Customize
         </button>
       </div>
     </div>
   </footer>
 
-  <!-- VIDEO LIGHTBOX MODAL -->
-  <div id="video-modal" class="modal-backdrop" onclick="if(event.target===this) closeVideoModal()">
-    <div class="w-full max-w-4xl bg-surface border border-border rounded-[3px] overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-border flex items-center justify-between">
+  <!-- ==================== THEATRE VIDEO LIGHTBOX MODAL ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4">
+    <div class="w-full max-w-4xl bg-[#121417] border border-[#2E3238] rounded-[4px] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#222428]">
         <div>
-          <span id="modal-category" class="font-mono text-[11px] uppercase tracking-wider text-accent block">CATEGORY</span>
-          <h3 id="modal-title" class="text-sm sm:text-base font-bold text-white">Video Title</h3>
+          <p id="modal-meta" class="font-mono-tech text-[11px] uppercase tracking-wider text-[#F97316]">CATEGORY / CHANNEL</p>
+          <h4 id="modal-title" class="text-sm sm:text-base font-bold text-[#F3F4F6] mt-0.5">Video Title</h4>
         </div>
-        <button type="button" onclick="closeVideoModal()" class="px-3 py-1.5 bg-bg hover:bg-accent text-zinc-300 hover:text-white border border-border hover:border-accent font-mono text-xs uppercase rounded-[2px] transition-colors">
-          Close
+        <button id="close-modal-btn" type="button" aria-label="Close Video Preview" class="w-8 h-8 rounded-[2px] border border-[#222428] bg-[#0C0D0F] hover:border-[#EA580C] flex items-center justify-center text-[#9CA3AF] hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="modal-player-container" class="w-full aspect-video bg-black flex items-center justify-center">
-        <!-- Video iframe or HTML5 video injected here -->
+
+      <!-- Responsive Player Frame (Supports YouTube/Vimeo embeds & local .mp4 files) -->
+      <div class="relative aspect-16-9 bg-black flex items-center justify-center">
+        <iframe id="modal-iframe" class="w-full h-full hidden" src="" title="Video Preview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <video id="modal-video" class="w-full h-full hidden" controls playsinline></video>
       </div>
-      <div class="px-5 py-3.5 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-        <span id="modal-desc">Project description</span>
-        <span id="modal-meta" class="font-mono text-zinc-500"></span>
+
+      <div class="px-5 py-4 bg-[#0C0D0F] border-t border-[#222428] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p id="modal-notes" class="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed">
+          Editorial breakdown notes.
+        </p>
+        <a href="#contact" onclick="closeVideoModal()" class="shrink-0 px-5 py-2.5 rounded-[3px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-center transition-colors">
+          BOOK SIMILAR EDIT
+        </a>
       </div>
     </div>
   </div>
 
-  <!-- LIVE CUSTOMIZE DRAWER -->
-  <div id="customize-drawer" class="drawer-backdrop" onclick="if(event.target===this) toggleDrawer(false)">
-    <div class="w-full max-w-md bg-surface border-l border-border h-full overflow-y-auto p-6">
-      <div class="flex items-center justify-between pb-4 mb-6 border-b border-border">
-        <span class="font-mono text-xs uppercase tracking-widest text-accent">Live Customizer</span>
-        <button type="button" onclick="toggleDrawer(false)" class="font-mono text-xs text-zinc-400 hover:text-white">ESC / CLOSE</button>
+  <!-- ==================== SLIDE-OVER CUSTOMIZER DRAWER ==================== -->
+  <div id="customizer-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-[#121417] border-l border-[#222428] transform translate-x-full transition-transform duration-200 p-6 flex flex-col justify-between overflow-y-auto">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-[#222428] mb-5">
+        <span class="font-mono-tech text-xs font-bold uppercase tracking-[0.16em] text-[#F3F4F6]">
+          CUSTOMIZE PORTFOLIO
+        </span>
+        <button id="close-customizer-btn" type="button" aria-label="Close Customizer" class="w-8 h-8 rounded-[2px] border border-[#222428] bg-[#0C0D0F] flex items-center justify-center text-[#9CA3AF] hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
+
+      <p class="text-xs text-[#9CA3AF] mb-5 leading-relaxed">
+        Preview live text updates on the page before saving your HTML file.
+      </p>
 
       <div class="space-y-4">
-        <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Display Name</label>
-          <input type="text" id="input-name" value="JACK VISENTIN" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">First Name</label>
+            <input id="input-first-name" type="text" value="JACK" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Last Name</label>
+            <input id="input-last-name" type="text" value="VISENTIN" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
+          </div>
         </div>
+
         <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Role Tagline</label>
-          <input type="text" id="input-role" value="VIDEO EDITOR / YOUTUBE CONTENT STRATEGIST" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
+          <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Role Eyebrow</label>
+          <input id="input-subtitle" type="text" value="YOUTUBE EDITOR / SHORT-FORM / CONTENT STRATEGY" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
         </div>
-        <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Headshot Photo (Upload or Paste URL)</label>
-          <input type="file" id="input-headshot-file" accept="image/*" onchange="handleHeadshotUpload(event)" class="w-full text-xs text-zinc-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-[2px] file:border-0 file:font-mono file:text-xs file:bg-accent file:text-white hover:file:bg-accentHover mb-2" />
-          <input type="text" id="input-headshot-url" placeholder="https://... or headshot.jpg" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Metric Box 1</label>
+            <input id="input-stat-views" type="text" value="15,000,000+ views" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Metric Box 2</label>
+            <input id="input-stat-exp" type="text" value="3+ years experience" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Metric Box 3</label>
+            <input id="input-stat-videos" type="text" value="250+ videos shipped" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
+          </div>
         </div>
+
         <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Hero Bio</label>
-          <textarea id="input-bio" rows="3" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white">Crafting high-retention YouTube long-form edits, Shorts, and Reels engineered around pacing, narrative clarity, and audience retention.</textarea>
+          <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Hero Bio</label>
+          <textarea id="input-bio" rows="3" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none">Editing high-retention YouTube videos, fast-paced Shorts, and structured content systems built to turn viewer attention into measurable channel growth.</textarea>
         </div>
+
         <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Stat Box 1</label>
-          <input type="text" id="input-stat1" value="15,000,000+ views" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
-        </div>
-        <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Stat Box 2</label>
-          <input type="text" id="input-stat2" value="3+ years experience" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
-        </div>
-        <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Stat Box 3</label>
-          <input type="text" id="input-stat3" value="250+ videos shipped" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
-        </div>
-        <div>
-          <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Contact Email</label>
-          <input type="email" id="input-email" value="jack.visentin@gmail.com" oninput="applyCustomization()" class="w-full px-3 py-2 bg-bg border border-border rounded-[2px] text-sm text-white" />
+          <label class="block font-mono-tech text-[10px] uppercase tracking-wider text-[#9CA3AF] mb-1">Contact Email</label>
+          <input id="input-email" type="email" value="jack.visentin@gmail.com" class="w-full px-3 py-2 rounded-[2px] bg-[#0C0D0F] border border-[#222428] text-xs text-white focus:border-[#EA580C] focus:outline-none" />
         </div>
       </div>
     </div>
+
+    <div class="pt-5 border-t border-[#222428] mt-6">
+      <button id="apply-customizer-btn" type="button" class="w-full py-3 rounded-[3px] bg-[#EA580C] hover:bg-[#C2410C] text-white font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] transition-colors">
+        APPLY CHANGES
+      </button>
+    </div>
   </div>
 
+  <!-- ==================== JAVASCRIPT DATA & INTERACTIVITY ==================== -->
   <script>
     // =========================================================================
     // === EDIT YOUR VIDEOS HERE ===============================================
-    // Replace videoUrl with your YouTube embed link (e.g. 'https://www.youtube.com/embed/VIDEO_ID')
-    // or a local .mp4 filename in the same folder (e.g. 'finance-edit.mp4').
     // =========================================================================
+    // HOW TO UPDATE YOUR PORTFOLIO VIDEOS:
+    // 1. YouTube Video: Set videoUrl to "https://www.youtube.com/embed/YOUR_VIDEO_ID"
+    // 2. Local MP4 File: Place "my-video.mp4" in the same folder as index.html and set videoUrl: "my-video.mp4"
+    // 3. Thumbnail: Use a local image path ("thumb-01.jpg") or a YouTube HD thumbnail URL:
+    //    "https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg"
 
+    // SECTION A: LONG FORM YOUTUBE VIDEOS (16:9 WIDESCREEN | 3 VIDEOS)
     const LONG_FORM_VIDEOS = [
       {
-        title: 'Why Most Retail Investors Lose Money in Bull Markets',
-        category: 'Financial / Analytical',
-        duration: '14:28',
-        views: '640K Views',
-        thumbnail: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80',
+        index: '01',
+        categoryLabel: 'Financial / Analytical',
+        channel: '@FinTechExplained',
+        duration: '14:22',
+        title: 'How One Tiny Design Flaw Cost $400M',
+        thumbnail: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        description: 'Custom After Effects market charts, clean document callouts, and tight narrative pacing.'
+        summary: 'Data-driven financial breakdown structured with custom motion charts, clean pacing, and analytical callouts.',
+        modalNotes: 'Long-form financial & analytical edit featuring animated balance-sheet callouts and clear narrative pacing.'
       },
       {
-        title: 'The Quiet Collapse of Modern Third Places',
-        category: 'Video Essay',
-        duration: '21:15',
-        views: '1.2M Views',
-        thumbnail: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=80',
+        index: '02',
+        categoryLabel: 'Video Essay',
+        channel: '@ChronoVault',
+        duration: '18:45',
+        title: 'The Hidden Psychology of Luxury Watches',
+        thumbnail: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        description: 'Chapter-driven documentary essay with layered sound design, archival B-roll, and typography.'
+        summary: 'Editorial video essay shaped around archival B-roll, chapter transitions, and atmospheric sound design.',
+        modalNotes: 'Video essay edit combining archival footage, custom typography chapters, and layered audio mixing.'
       },
       {
-        title: 'Surviving 100 Days on Hardcore Mode Without Armor',
-        category: 'Gaming',
-        duration: '28:40',
-        views: '890K Views',
-        thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80',
+        index: '03',
+        categoryLabel: 'Gaming',
+        channel: '@NorthboundPlay',
+        duration: '21:10',
+        title: 'Surviving 72 Hours in the Hardcore Run',
+        thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        description: 'High-energy storytelling cut from 18 hours of raw VOD footage with custom HUD graphics.'
+        summary: 'High-momentum gaming narrative distilled from 9 hours of raw VODs into tight stakes and clean SFX.',
+        modalNotes: 'Long-form gaming edit focused on narrative tension, crisp sound cues, and zero dead air.'
       }
     ];
 
+    // SECTION B: SHORT FORM YOUTUBE VIDEOS (9:16 VERTICAL | 3 VIDEOS)
     const SHORT_FORM_VIDEOS = [
       {
-        title: 'The 3-Second Rule Wall Street Uses on Earnings Calls',
-        category: 'Financial / Analytical',
-        duration: '0:54',
-        views: '1.8M Views',
-        thumbnail: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=800&q=80',
+        index: '01',
+        categoryLabel: 'Financial / Analytical',
+        duration: '0:48',
+        title: 'Why Most Retail Traders Miss the Shift',
+        thumbnail: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        description: 'Vertical kinetic typography, fast B-roll cuts, and crisp audio risers.'
+        modalNotes: 'Vertical financial breakdown edited with immediate visual chart proof and clean kinetic captions.'
       },
       {
-        title: 'How One Design Flaw Sank a $4B Tech Startup',
-        category: 'Video Essay',
-        duration: '0:58',
-        views: '2.4M Views',
-        thumbnail: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+        index: '02',
+        categoryLabel: 'Video Essay',
+        duration: '0:56',
+        title: 'The Detail Everyone Misses in Modern Cinema',
+        thumbnail: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=80',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        description: 'Tight micro-documentary pacing built to maximize loop rewatches.'
+        modalNotes: 'Short-form video essay distilled into a tight 56-second vertical visual argument.'
       },
       {
-        title: 'The Impossible Frame-Perfect Skip Nobody Found for 9 Years',
-        category: 'Gaming',
-        duration: '0:47',
-        views: '3.1M Views',
-        thumbnail: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80',
+        index: '03',
+        categoryLabel: 'Gaming',
+        duration: '0:41',
+        title: 'Turning a Losing Match Around in 40 Seconds',
+        thumbnail: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=700&q=80',
         videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        description: 'Zoom tracking, speedrun timer overlays, and punchy SFX timing.'
+        modalNotes: 'Vertical gaming highlight paced with punch-in framing and crisp audio transitions.'
       }
     ];
 
-    function renderVideos() {
-      const longGrid = document.getElementById('long-form-grid');
-      const shortGrid = document.getElementById('short-form-grid');
-
-      longGrid.innerHTML = LONG_FORM_VIDEOS.map((item, idx) => `
-        <article class="video-card" onclick="openVideoModal('long', ${idx})">
-          <div class="thumb-wrap-16x9">
-            <img src="${item.thumbnail}" alt="${item.title}" class="thumb-img" loading="lazy" />
-            <div class="play-badge" aria-label="Play video">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    // Render clean architectural cards without floating hook/retention badges
+    function renderPortfolioGrids() {
+      const longFormGrid = document.getElementById('long-form-grid');
+      if (longFormGrid) {
+        longFormGrid.innerHTML = LONG_FORM_VIDEOS.map((item, idx) => `
+          <article onclick="openVideoModalByIndex('long', ${idx})" class="group cursor-pointer bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-hairline)] hover:border-[#EA580C] rounded-[4px] overflow-hidden flex flex-col transition-colors">
+            <!-- Clean 16:9 Thumbnail Frame -->
+            <div class="aspect-16-9 border-b border-[var(--border-hairline)]">
+              <img src="${item.thumbnail}" alt="${item.title}" onerror="this.src='https://placehold.co/1280x720/121417/9CA3AF?text=16:9+Video'" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
+              <div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-[#0C0D0F]/90 border border-[#222428] rounded-[2px] font-mono-tech text-[11px] text-[#F3F4F6]">
+                ${item.duration}
+              </div>
             </div>
-          </div>
-          <div class="p-4">
-            <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">
-              <span>${item.category}</span>
-              <span class="text-zinc-500">${item.duration}</span>
+
+            <!-- Card Metadata -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono-tech text-[11px] uppercase tracking-wider mb-2.5">
+                  <span class="text-[#F97316] font-semibold">${item.index} / ${item.categoryLabel}</span>
+                  <span class="text-[var(--text-muted)] truncate">${item.channel}</span>
+                </div>
+                <h3 class="text-base font-bold text-[var(--text-primary)] group-hover:text-[#F97316] transition-colors leading-snug mb-2">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                  ${item.summary}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                <span>WATCH EDIT</span>
+                <i data-lucide="play" class="w-3.5 h-3.5 text-[#EA580C]"></i>
+              </div>
             </div>
-            <h3 class="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-2 mb-2">${item.title}</h3>
-            <div class="font-mono text-xs text-zinc-500">${item.views}</div>
-          </div>
-        </article>
-      `).join('');
-
-      shortGrid.innerHTML = SHORT_FORM_VIDEOS.map((item, idx) => `
-        <article class="video-card" onclick="openVideoModal('short', ${idx})">
-          <div class="thumb-wrap-9x16">
-            <img src="${item.thumbnail}" alt="${item.title}" class="thumb-img" loading="lazy" />
-            <div class="play-badge" aria-label="Play short">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-          </div>
-          <div class="p-4">
-            <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">
-              <span>${item.category}</span>
-              <span class="text-zinc-500">${item.duration}</span>
-            </div>
-            <h3 class="text-sm font-semibold text-white leading-snug line-clamp-2 mb-2">${item.title}</h3>
-            <div class="font-mono text-xs text-zinc-500">${item.views}</div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openVideoModal(type, index) {
-      const list = type === 'long' ? LONG_FORM_VIDEOS : SHORT_FORM_VIDEOS;
-      const item = list[index];
-      if (!item) return;
-
-      document.getElementById('modal-category').textContent = item.category;
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-desc').textContent = item.description;
-      document.getElementById('modal-meta').textContent = `${item.duration} · ${item.views}`;
-
-      const container = document.getElementById('modal-player-container');
-      const isLocalMp4 = item.videoUrl.toLowerCase().endsWith('.mp4') || item.videoUrl.toLowerCase().endsWith('.webm');
-
-      if (isLocalMp4) {
-        container.innerHTML = `<video src="${item.videoUrl}" controls autoplay playsinline class="w-full h-full bg-black"></video>`;
-      } else {
-        const sep = item.videoUrl.includes('?') ? '&' : '?';
-        container.innerHTML = `<iframe src="${item.videoUrl}${sep}autoplay=1" class="w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+          </article>
+        `).join('');
       }
 
-      document.getElementById('video-modal').classList.add('open');
+      const shortFormGrid = document.getElementById('short-form-grid');
+      if (shortFormGrid) {
+        shortFormGrid.innerHTML = SHORT_FORM_VIDEOS.map((item, idx) => `
+          <article onclick="openVideoModalByIndex('short', ${idx})" class="group cursor-pointer bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-hairline)] hover:border-[#EA580C] rounded-[4px] overflow-hidden flex flex-col transition-colors">
+            <!-- Clean 9:16 Vertical Thumbnail Frame -->
+            <div class="aspect-9-16 border-b border-[var(--border-hairline)]">
+              <img src="${item.thumbnail}" alt="${item.title}" onerror="this.src='https://placehold.co/720x1280/121417/9CA3AF?text=9:16+Short'" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" />
+              <div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-[#0C0D0F]/90 border border-[#222428] rounded-[2px] font-mono-tech text-[11px] text-[#F3F4F6]">
+                ${item.duration}
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="font-mono-tech text-[11px] uppercase tracking-wider text-[#F97316] font-semibold mb-1.5">
+                  ${item.index} / ${item.categoryLabel}
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[#F97316] transition-colors leading-snug">
+                  ${item.title}
+                </h3>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-[var(--border-hairline)] flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                <span>WATCH SHORT</span>
+                <i data-lucide="play" class="w-3.5 h-3.5 text-[#EA580C]"></i>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      renderIcons();
+    }
+
+    renderPortfolioGrids();
+    window.addEventListener('DOMContentLoaded', renderIcons);
+    window.addEventListener('load', renderIcons);
+
+    // Current footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // High-Contrast Light/Dark Sheet Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-sheet');
+    });
+
+    // Theatre Lightbox Modal (Supports YouTube/Vimeo embeds & local .mp4 files)
+    const videoModal = document.getElementById('video-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalNotes = document.getElementById('modal-notes');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalVideo = document.getElementById('modal-video');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openVideoModalByIndex(type, index) {
+      const item = type === 'long' ? LONG_FORM_VIDEOS[index] : SHORT_FORM_VIDEOS[index];
+      if (!item) return;
+
+      const metaText = type === 'long'
+        ? `LONG FORM / ${item.categoryLabel} · ${item.channel}`
+        : `SHORT FORM / ${item.categoryLabel}`;
+
+      openVideoModal(item.title, metaText, item.modalNotes, item.videoUrl);
+    }
+
+    function openVideoModal(title, meta, notes, videoUrl) {
+      modalTitle.textContent = title;
+      modalMeta.textContent = meta;
+      modalNotes.textContent = notes;
+
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(videoUrl)) {
+        modalIframe.classList.add('hidden');
+        modalIframe.src = '';
+        modalVideo.classList.remove('hidden');
+        modalVideo.src = videoUrl;
+        modalVideo.play().catch(() => {});
+      } else {
+        modalVideo.pause();
+        modalVideo.classList.add('hidden');
+        modalVideo.src = '';
+        modalIframe.classList.remove('hidden');
+        modalIframe.src = videoUrl;
+      }
+
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
     }
 
     function closeVideoModal() {
-      document.getElementById('video-modal').classList.remove('open');
-      document.getElementById('modal-player-container').innerHTML = '';
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      modalIframe.src = '';
+      modalVideo.pause();
+      modalVideo.src = '';
     }
 
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('customize-drawer');
-      if (open) drawer.classList.add('open');
-      else drawer.classList.remove('open');
-    }
-
-    function handleHeadshotUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const img = document.getElementById('about-headshot');
-        img.src = evt.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function applyCustomization() {
-      const name = document.getElementById('input-name').value;
-      const role = document.getElementById('input-role').value;
-      const headshotUrl = document.getElementById('input-headshot-url').value.trim();
-      const bio = document.getElementById('input-bio').value;
-      const s1 = document.getElementById('input-stat1').value;
-      const s2 = document.getElementById('input-stat2').value;
-      const s3 = document.getElementById('input-stat3').value;
-      const email = document.getElementById('input-email').value;
-
-      document.getElementById('hero-name').textContent = name;
-      document.getElementById('footer-name').textContent = name;
-      document.getElementById('hero-role').textContent = role;
-      document.getElementById('hero-bio').textContent = bio;
-      document.getElementById('stat-1').textContent = s1;
-      document.getElementById('stat-2').textContent = s2;
-      document.getElementById('stat-3').textContent = s3;
-
-      if (headshotUrl) {
-        document.getElementById('about-headshot').src = headshotUrl;
-      }
-
-      const emailLink = document.getElementById('contact-email-link');
-      emailLink.textContent = email;
-      emailLink.href = `mailto:${email}`;
-    }
-
-    function copyEmail() {
-      const email = document.getElementById('contact-email-link').textContent.trim();
-      navigator.clipboard.writeText(email);
-      const btn = document.getElementById('copy-btn');
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-    }
-
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      document.getElementById('form-feedback').classList.remove('hidden');
-      e.target.reset();
-    }
-
+    closeModalBtn.addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoModal();
+    });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
         closeVideoModal();
-        toggleDrawer(false);
       }
     });
 
-    document.getElementById('footer-year').textContent = new Date().getFullYear();
-    renderVideos();
+    // One-Click Copy Email Button
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    copyEmailBtn.addEventListener('click', () => {
+      const emailText = document.getElementById('contact-email-display').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      copyEmailBtn.textContent = 'COPIED';
+      setTimeout(() => {
+        copyEmailBtn.textContent = 'COPY';
+      }, 2000);
+    });
+
+    // Inquiry Form Feedback
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 5000);
+    });
+
+    // Slide-Over Customizer Drawer
+    const customizerDrawer = document.getElementById('customizer-drawer');
+    const openCustomizerBtn = document.getElementById('open-customizer-btn');
+    const closeCustomizerBtn = document.getElementById('close-customizer-btn');
+    const applyCustomizerBtn = document.getElementById('apply-customizer-btn');
+
+    function openDrawer() {
+      customizerDrawer.classList.remove('translate-x-full');
+      mobileMenu.classList.add('hidden');
+    }
+    function closeDrawer() {
+      customizerDrawer.classList.add('translate-x-full');
+    }
+
+    if (openCustomizerBtn) openCustomizerBtn.addEventListener('click', openDrawer);
+    closeCustomizerBtn.addEventListener('click', closeDrawer);
+
+    function formatStatLine(rawText) {
+      const match = rawText.match(/^([0-9,.]+\+?)\s+(.*)$/);
+      if (match) {
+        return `<span class="text-[#EA580C] font-bold">${match[1]}</span> ${match[2]}`;
+      }
+      return rawText;
+    }
+
+    applyCustomizerBtn.addEventListener('click', () => {
+      const first = document.getElementById('input-first-name').value.trim() || 'JACK';
+      const last = document.getElementById('input-last-name').value.trim() || 'VISENTIN';
+      const sub = document.getElementById('input-subtitle').value.trim();
+      const bio = document.getElementById('input-bio').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const views = document.getElementById('input-stat-views').value.trim();
+      const exp = document.getElementById('input-stat-exp').value.trim();
+      const videos = document.getElementById('input-stat-videos').value.trim();
+
+      document.getElementById('hero-first-name').textContent = first;
+      document.getElementById('hero-last-name').textContent = last;
+      document.getElementById('footer-first-name').textContent = first;
+      document.getElementById('footer-last-name').textContent = last;
+
+      if (sub) document.getElementById('hero-subtitle').textContent = sub;
+      if (bio) document.getElementById('hero-bio').textContent = bio;
+      if (email) {
+        const emailDisplay = document.getElementById('contact-email-display');
+        emailDisplay.textContent = email;
+        emailDisplay.href = 'mailto:' + email;
+        document.getElementById('hero-mailto-link').href = 'mailto:' + email;
+      }
+      if (views) document.getElementById('stat-views-line').innerHTML = formatStatLine(views);
+      if (exp) document.getElementById('stat-exp-line').innerHTML = formatStatLine(exp);
+      if (videos) document.getElementById('stat-videos-line').innerHTML = formatStatLine(videos);
+
+      closeDrawer();
+    });
   </script>
 </body>
 </html>
